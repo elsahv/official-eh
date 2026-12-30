@@ -1,6 +1,6 @@
 ---
 no: "⭐ 02 "
-postTitle: "post 2"
+postTitle: "view frontend case study."
 layout: ../../layouts/PostLayout.astro
 testItem1: "This is the The Rising Carnivore kit. A mult pg site for content growers in their small business."
 image:

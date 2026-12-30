@@ -1,15 +1,171 @@
 ---
-import TestComp from "../components/shared/TestComp.astro";
+import Card from "../components/Card.astro";
+import DecorDivider from "../components/sections/DecorDivider.astro";
+import Intro from "../components/sections/Intro.astro";
+import SectionIntro from "../components/shared/SectionIntro.astro";
+import TemplateTabs from "../components/TemplateTabs.astro";
 import MainLayout from "../layouts/MainLayout.astro";
+const lcPosts = Object.values(
+  import.meta.glob("../pages/lcPosts/*.md", { eager: true }),
+);
+
+import Accordion from "../components/Accordion.astro";
+import FourSqGallery from "../components/shared/FourSqGallery.astro";
+
+const items = [
+  {
+    title: "What’s included in Growing Pup?",
+    content:
+      "A four-section landing page customized with your copy, colors, and images.",
+  },
+  {
+    title: "Who is Rising Carnivore for?",
+    content:
+      "Makers who want a custom website with more room to tell their story.",
+  },
+];
+
+const items2 = [
+  {
+    title: "item1",
+    content:
+      "A four-section landing page customized with your copy, colors, and images.",
+  },
+  {
+    title: "item2",
+    content:
+      "Makers who want a custom website with more room to tell their story.",
+  },
+];
+const items3 = [
+  {
+    title: "Sanity.io",
+    content:
+      "A four-section landing page customized with your copy, colors, and images.",
+  },
+  {
+    title: "Wordpress",
+    content:
+      "Makers who want a custom website with more room to tell their story.",
+  },
+];
 ---
 
 <MainLayout>
-  <TestComp
-    title="You can reach me by emailing: "
-    paragraph="I am always looking for opportunities to further my skills... and to work
-          with other like-minded people in tech."
-    firstLink="mailto:elsahovey@gmail.com"
-    secondLink="https://www.instagram.com/elsahoveydevdesign/"
-    thirdLink="https://www.linkedin.com/in/elsa-hovey"
-  />
+  <!-- Websites -->
+  <!-- <div class="m-5"></div> -->
+  <FourSqGallery />
+  <Intro />
+  <div id="section-intro-container" class="bg-test pt-5 mt-5">
+    <div id="lc-test" class="bg-orange sq-styles mx-5 px-5">
+      <SectionIntro
+        bannerTitle="Laughing Coyote Dev"
+        bannerParagraph="I design websites that are calm, clear, and built around how people actually think and feel."
+        websiteLink="https://laughingcoyote.dev"
+        image="https://dl.dropboxusercontent.com/scl/fi/hk6lm52bt9enau7vsxmq1/Laughing-Coyote-Dev-09-23-2026_05_52_PM.png?rlkey=x54hew5bwxhl73ish97p0q7l7&st=h2nw5wwc&dl=0"
+        testEyebrow="featured website"
+      />
+    </div>
+  </div>
+  <!--TODO: still trying to figure out content, use MINDMAP AND ROCKETBOOK v -->
+  <!-- * NEW TABS CONTENT  -->
+  <div id="bg-test2" class="bg- pl-5 pt-3 ml-5 mt-5">
+    <div id="container" class="w-3/4">
+      <TemplateTabs id="growing-pup">
+        <!-- *1 -->
+        <div slot="1" class="space-y-5">
+          <p>
+            I design websites that are calm, clear, and built around how people
+            actually think and feel.
+          </p>
+
+          <Accordion items={items} name="website-packages" defaultOpen={0} />
+          <Accordion items={items2} name="website-packages" defaultOpen={0} />
+        </div>
+        <!-- *2 -->
+
+        <div slot="2" class="space-y-5">
+          <>
+            <div class="postContent-styles">
+              <p>
+                I’ve started this web design venture a few years ago. Life got
+                in the way a bit and I’ve taken some time with building my
+                website projects.
+              </p>
+            </div>
+            <div class="postContent-styles">
+              <p>
+                However, somethings been holding me back from some of those
+                finishing goals. Its taken even longer to realize that I kept
+                chasing perfection so much, I change my mind on what projects to
+                make, and what to focus on, and how to keep up with tech
+                changing so much, along with other life-changes and what not.
+              </p>
+            </div>
+            <div class="postContent-styles">
+              <p>
+                I need to stop it, and finally finish something. And to quit the
+                whole "can't see the forest for the trees" thing.
+              </p>
+            </div>
+            <div class="postContent-styles">
+              <p>
+                I also keep picturing an image, maybe a cross stich or
+                embroidery. I’m unable to finish the image, because I am too
+                focused on the beginning stages, and changing my mind on how to
+                start. Its about time I start connecting all the threads, and
+                finally create these beautiful projects I’ve thought of over the
+                last few years.
+              </p>
+            </div>
+            <div class="postContent-styles">
+              <p>
+                This portfolio is created using sketch notes. Some of these
+                sketch notes are for laughing coyote, some are for wtbh. Enjoy.
+              </p>
+            </div>
+          </>
+        </div>
+        <!-- *3 -->
+        <div slot="3" class="space-y-5">
+          <Accordion items={items3} name="website-packages" defaultOpen={0} />
+        </div>
+        <!-- *4 -->
+
+        <div slot="4" class="space-y-5">
+          <p>project journal</p>
+        </div>
+      </TemplateTabs>
+    </div>
+  </div>
+  <!-- <DecorDivider /> -->
+  <!-- ^ -->
+  <div id="section-intro-container" class="bg-">
+    <div id="wtbh-test" class="bg-complimentryTextColor mx-5 px-5">
+      <SectionIntro
+        bannerTitle="Writing to Better Health"
+        bannerParagraph="- wtbh-illustrative mindmaps (with photos) about cooking for neurodivergents, incorporate nutrition"
+        websiteLink="https://writingtobetterhealth.com"
+        image="https://dl.dropboxusercontent.com/scl/fi/q14f9bigxyrl4lbq947d9/wtbh-3-26-24.png?rlkey=6s9bv10u0zkfdj63jsaj2sqml&st=zub0pe28&dl=0"
+        testEyebrow="hobby project"
+      />
+    </div>
+  </div>
+  <div
+    id="expand-on-my-websites-card"
+    class="bg- grid grid-cols-1 gap-2 pl-2 pb-5 mx-13.75"
+  >
+    {lcPosts.map((help: any) => (
+      <Card
+        pubDate={help.frontmatter.pubDate}
+        postTitle={help.frontmatter.postTitle}
+        image={help.frontmatter.image.url}
+        alt={help.frontmatter.image.alt}
+        url={help.url}
+        testItem1={help.frontmatter.testItem1}
+        language={help.frontmatter.language}
+        backend={help.frontmatter.backend}
+      />
+    ))}
+  </div>
 </MainLayout>

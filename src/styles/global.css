@@ -16,15 +16,22 @@
   --color-orange: #FF7F50;
 }
 
+
+/* * DEFAULT HTML CSS --V */
  
 html {
     /* background-color: #fdf0d5; */
  font-family: "Kode Mono", monospace;
   font-weight: 200;
   font-style: normal;
-  color: #353535;
+  /* color: #353535; */
 }
 
+
+h2 {
+  font-weight: bold;
+  font-size: 28px;
+}
 
 p {
   /* color: teal; */
@@ -43,11 +50,18 @@ section {
     padding:15px;
   }
 }
+/* * DEFAULT HTML CSS --^ */
+
+
+
+
+
 
 
 
 .sq-styles {
     border: black 1px solid;
+    /* border-radius: 10px; */
 }
 
 
@@ -81,12 +95,9 @@ section {
 }
 
 #section-intro-container{
-  padding-top:215px;
+  padding-top:115px;
 }
-
-post-slot-container {
-  
-}
+ 
 
 /* 11/5/26 v */
  
@@ -96,3 +107,36 @@ post-slot-container {
   padding-left: 7px;
   padding-right: 7px;
 }
+
+
+.link-styles {
+  /* background: aquamarine; */
+  /* border-radius: 5px; */
+  /* border: solid 1px gray; */
+  /* padding: 3px 2px 2px 2px; */
+  /* margin:0 1px 0 1px; */
+  /* border: 1px solid black; */
+}
+
+
+
+
+
+
+
+
+ 
+#lc-test #test-conditional-background {
+  background-color: coral;
+}
+
+
+#wtbh-test #test-conditional-background{
+  background-color: aquamarine;
+}
+
+
+ .postContent-styles {
+  border: solid 2px black;
+  padding: 5px;
+ }

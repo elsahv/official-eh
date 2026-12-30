@@ -3,21 +3,28 @@ const frontmatter = Astro.props;
 const { image, alt, url, pubDate, postTitle } = frontmatter;
 ---
 
-<div id="CARD" class="">
+<div id="CARD" class="bg">
   <div class="bg- pt-1 pb-1 pl- pr-1 saturate-50">
-    <span class="text-sm hover:font-bold">"11/1/26"</span>
-    <h3 class="text-lg font-semibold">{postTitle}.</h3>
+    <a href={url}>
+      <h3 class="text-md font- pt-3 mt-3 font-bold capitalize">{postTitle}.</h3>
+      <span class="text-sm hover:font-bold">"11/1/26"</span>
+      <p>
+        <!-- I’ve started this web design venture a few years ago. Life got in the
+          way a bit and I’ve taken some time with building my website projects. -->
+        <!-- However, somethings been holding me back from some of those finishing
+        goals. Its taken even longer to realize that I kept chasing perfection
+        so much -->
+      </p>
+    </a>
   </div>
 
   <div class="bg-">
     <div id="" class="bg- 2xl:col-span-4">
-      <a href={url}>
-        <img
+      <!-- <img
           src={image}
-          class="mt-1 mr-5 rounded opacity-60 hover:opacity-100 duration-500 drop-shadow-xl hover:drop-shadow-3xl border border-cerulean hover:border-gray-600"
+          class="mr-5 rounded opacity-60 hover:opacity-100 duration-500 drop-shadow-xl hover:drop-shadow-3xl border border-cerulean hover:border-gray-600"
           alt={alt}
-        />
-      </a>
+        /> -->
     </div>
   </div>
 </div>

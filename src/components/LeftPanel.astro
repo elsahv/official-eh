@@ -1,28 +1,55 @@
 ---
 import Header from "./Header.astro";
+import Hero from "./sections/Hero.astro";
+import Intro from "./sections/Intro.astro";
 import ContactCTA from "./shared/ContactCTA.astro";
+import TestComp from "./shared/TestComp.astro";
 ---
 
 <div
   id="LEFT-PANEL-wrapper"
-  class="border-r-2 border-black h-full md:absolute relative md:left-0 sm:bottom-0 md:w-2/5 w-full overflow-y-scroll overflow-x-hidden"
+  class="<!-- text-[#353535] -->
+  border-r-2 border-black h-full md:absolute relative md:left-0 sm:bottom-0 md:w-2/5 w-full overflow-y-scroll overflow-x-hidden"
 >
   <div id="LEFT-PANEL-container" class="- py-5 2xl:pl-5 2xl:pr-7.5 pl-1 pr-5">
     <Header />
-    <div id="about-me-container" class="px-3 pt-5">
+    <Hero />
+    <div id="about-me-container" class="px-3 pt-5 grid grid-cols-2">
       <!-- <p class="">not sure what to put here yet...</p> -->
       <img
         src="https://dl.dropboxusercontent.com/scl/fi/phq735ow5p9eqhrbfemme/eh-img.jpg?rlkey=cc6j3utq3lh9fayc1pbais1pe&st=1cogaw5d&dl=0"
         id="img-icon"
         alt=""
         width=""
-        class="w-1/2 opacity-90"
+        class="w- opacity-90"
       />
+      <!-- 
+      <p class="p-5">
+        EH is A 'digital garden', featuring my projects:
+        <span id="" class="link-styles">
+          <a href="/#lc-test">Laughing Coyote Dev,</a>
+        </span>
+        and
+        <span id="" class="link-styles">
+          <a href="/#wtbh-test">Writing to Better Health</a>
+        </span>{" "}
+        {">"}
+      </p> -->
+
+      <!-- ?UNSURE IF TOO CLUTTERY V-->
+      <!-- <p class="p-5">
+        Why am I still sticking with traditional coding with astro, sanity, and
+        wp? I find satisfaction with having control over every creative aspect I
+        can experience. I take pride with my work, and pride in building other
+        peoples projects
+      </p> -->
+
+      <!-- ?UNSURE IF TOO CLUTTERY ^-->
     </div>
   </div>
   <!-- <ContactCTA /> -->
-  <img
+  <!-- <img
     src="https://dl.dropboxusercontent.com/scl/fi/pehvq814t5715ui9iqej9/1ehLogo.jpg?rlkey=bo704jqabh1v8j0kcagmp6yrz&st=xoooq9c3&dl=0"
     alt=""
-  />
+  /> -->
 </div>

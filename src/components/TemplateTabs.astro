@@ -1,0 +1,108 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+
+const tabs = [
+  { key: "1", label: "why Laughing Coyote❔" },
+  { key: "2", label: "case study📓" },
+  { key: "3", label: "toolbox🧰" },
+  { key: "4", label: "latest post💻" },
+];
+---
+
+<template-tabs class="mx-auto block w-full">
+  <div
+    role="tablist"
+    aria-label="Template information"
+    class="flex flex-wrap items-end justify-between gap-x-2 border-b border-neutral-300"
+  >
+    {tabs.map(({ key, label }, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${id}-tab-${key}`}
+        aria-controls={`${id}-panel-${key}`}
+        aria-selected={index === 0 ? "true" : "false"}
+        tabindex={index === 0 ? 0 : -1}
+        class="cursor-pointer border-b-2 border-transparent px-1 pb-3 pt-2 text-sm aria-selected:border-b aria-selected:border-black aria-selected:text-black aria-selected:font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-2 sm:text-base"
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+
+  {tabs.map(({ key }, index) => (
+    <div
+      role="tabpanel"
+      id={`${id}-panel-${key}`}
+      aria-labelledby={`${id}-tab-${key}`}
+      hidden={index !== 0}
+      tabindex="0"
+      class="space-y-5 pt-6 text-base leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+    >
+      {key === "1" && <slot name="1" />}
+      {key === "2" && <slot name="2" />}
+      {key === "3" && <slot name="3" />}
+      {key === "4" && <slot name="4" />}
+    </div>
+  ))}
+</template-tabs>
+
+<script>
+  class TemplateTabs extends HTMLElement {
+    connectedCallback() {
+      const tabs = Array.from(
+        this.querySelectorAll<HTMLButtonElement>(
+          ':scope > [role="tablist"] > [role="tab"]',
+        ),
+      );
+      const panels = Array.from(
+        this.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]'),
+      );
+
+      function selectTab(index: number) {
+        tabs.forEach((tab, position) => {
+          const active = position === index;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels[position].hidden = !active;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.onclick = () => selectTab(index);
+        tab.onkeydown = (event) => {
+          let nextIndex: number;
+
+          switch (event.key) {
+            case "ArrowRight":
+              nextIndex = (index + 1) % tabs.length;
+              break;
+            case "ArrowLeft":
+              nextIndex = (index - 1 + tabs.length) % tabs.length;
+              break;
+            case "Home":
+              nextIndex = 0;
+              break;
+            case "End":
+              nextIndex = tabs.length - 1;
+              break;
+            default:
+              return;
+          }
+
+          event.preventDefault();
+          selectTab(nextIndex);
+          tabs[nextIndex].focus();
+        };
+      });
+    }
+  }
+
+  if (!customElements.get("template-tabs")) {
+    customElements.define("template-tabs", TemplateTabs);
+  }
+</script>

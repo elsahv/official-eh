@@ -1,19 +1,33 @@
 ---
+import NavItems from "../NavItems.astro";
+
 export interface Props {
   bannerTitle: string;
   bannerParagraph: string;
+  websiteLink: string;
+  image: string;
+  testEyebrow: string;
 }
 
-const { bannerTitle, bannerParagraph } = Astro.props as Props;
+const { bannerTitle, bannerParagraph, websiteLink, image, testEyebrow } =
+  Astro.props as Props;
 ---
 
-<div id="" class="text-[#403d39] opacity-90 px-5 py-2 my-5 text- bg-">
-  <div class="pt-5">
-    <h1 class="bg- 2xl:text-3xl md:text-2xl text-3xl pb-2 pt-2 font-bold">
+<div class="flex justify-end mx-5 px-5">
+  <a href={websiteLink} target="_blank" rel="noreferrer">
+    <p class="pt-5 mr-5 pr-2 mb-3 underline bg-">visit site</p>
+  </a>
+</div>
+<div id="bg-  " class="bg- opacity-90 px-5 grid grid-cols-2">
+  <div id="test-conditional-background" class="bg-test2 pt-5 m-">
+    <span class="opacity-80">{testEyebrow}</span>
+    <h3 class="2xl:text-3xl md:text-2xl text-3xl py-1 pr-3 pb-2 font-semibold">
       {bannerTitle}
-    </h1>
-    <p class="text-md lowercase pl-2">
-      {bannerParagraph}
-    </p>
+    </h3>
+    <p class="text-md pl-2">{bannerParagraph}</p>
+    <!-- <NavItems /> -->
   </div>
+  <a href={websiteLink} target="_blank" rel="noreferrer">
+    <img class="sq-styles w/2" src={image} alt="" />
+  </a>
 </div>
